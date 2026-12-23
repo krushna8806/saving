@@ -1,38 +1,66 @@
-# CashRoot: install on your phone
+# CashRoot
 
-This folder is the full CashRoot app. It runs in any browser, installs like an app, and opens offline.
+A daily savings tracker with a hacker-terminal look. Set a target amount and a number of days, log what you save each day, and see how far along you are.
 
-Files: `index.html` (the app), `manifest.webmanifest`, `sw.js` (offline support), 3 icons. Keep them all in the same folder.
+Example: save ₹50,000 in 150 days, add ₹250 today, and CashRoot shows what you have saved, what remains and the percentage complete.
 
-## Option 1: Install as an app (fastest, no APK)
+## Features
 
-1. Create a new GitHub repository, for example `cashroot`, set to Public.
-2. Upload every file in this folder to the repository root (Add file, Upload files).
-3. In the repository open Settings, Pages. Under Branch choose `main` and `/ (root)`, then Save.
-4. After a minute your app is live at `https://YOUR-USERNAME.github.io/cashroot/`.
-5. Open that address in Chrome on your Android phone. Tap the three-dot menu, then Install app (or Add to Home screen).
-6. CashRoot now has its own icon, opens full screen and works offline.
+- **Accounts:** register and log in with a username and password. Passwords are salted and hashed in the browser with PBKDF2.
+- **Personal greeting:** greets you by name in text and in voice: "Hello, (username). Are you ready to achieve your target soon?"
+- **Target setup:** choose an amount and a number of days, and edit both at any time. Existing entries are kept and the plan is recalculated.
+- **Daily entries:** add the amount saved with a date and an optional note. Quick buttons for ₹50, ₹100, ₹250 and ₹500.
+- **Progress dashboard:** progress ring with percentage, saved, remaining and target amounts, current day, days left, and whether you are ahead of or behind plan.
+- **Progress chart:** your savings plotted against the plan.
+- **Saving tips:** daily amount needed to finish on time, estimated finish date at your current pace, and how many days sooner you finish if you save ₹50, ₹100 or ₹200 more per day. Also shows your streak and habit tips.
+- **Full logs:** every saving entry, plus an activity log of logins, entries, deletions and target changes.
+- **Voice:** text-to-speech greetings and updates, with a Hindi accent, Hindi or Indian English option and a robot-level slider.
+- **Backup and restore:** download your data as a JSON file and restore it on any device.
+- **Installable:** works as a Progressive Web App with its own icon, full-screen mode and offline support.
 
-## Option 2: Get a real .apk file
+## Tech
 
-Do Option 1 first so your app has a public address, then:
+Plain HTML, CSS and JavaScript in a single `index.html`. No frameworks, no build step, no server.
 
-1. Open https://www.pwabuilder.com on any computer or phone.
-2. Paste your app address and press Start.
-3. Press Package for stores, choose Android, and generate the package.
-4. Download the zip. It contains the .apk file to install directly and an .aab file for the Play Store. Follow the short instructions inside the zip.
-5. Copy the .apk to your phone and open it. Allow installing from this source when Android asks.
+- `localStorage` for data
+- Web Crypto API (PBKDF2) for password hashing
+- Web Speech API for voice
+- Service worker and web manifest for install and offline use
 
-## Moving your data
+## Run it
 
-Savings are stored inside the browser or app where you use them, and each address has its own storage. If you already used the preview version:
+Open `index.html` in a browser, or host the folder with GitHub Pages.
 
-1. In the old version open Settings, Download backup (or Show backup text).
-2. In the new app open the login screen, Restore from backup, and import it.
-3. Log in with your same username and password.
+To host on GitHub Pages: go to **Settings → Pages**, choose branch `main` and folder `/ (root)`, then save. Your app will be live at `https://YOUR-USERNAME.github.io/REPO-NAME/`.
 
-Take a backup now and then. There is no server and no password reset.
+## Install on your phone
 
-## Voice
+1. Open the live address in Chrome on Android.
+2. Tap the three-dot menu, then **Install app** (or **Add to Home screen**).
 
-The voice comes from your phone. For the Hindi accent, install a Hindi voice in Android Settings, Text-to-speech output, Google. Then pick the style in the app under Settings, Voice style.
+To make an `.apk`, paste the live address into [PWABuilder](https://www.pwabuilder.com), choose **Package for stores**, then **Android**.
+
+## Voice notes
+
+Voices come from the device, not from the app. For a Hindi accent, install a Hindi voice in Android Settings, Text-to-speech output. If none is installed, the app uses the closest available voice.
+
+## Data and privacy
+
+All accounts and savings are stored only in the browser on your device. Nothing is sent to a server. This also means:
+
+- Clearing browser data deletes your savings, so download a backup regularly (Settings → Download backup).
+- There is no password reset.
+- Each address (for example a local file and a GitHub Pages URL) has its own separate storage.
+
+## Project files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole app |
+| `manifest.webmanifest` | App name, icons and colors for installing |
+| `sw.js` | Service worker for offline use |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | App icons |
+
+## License
+
+Add a license of your choice, for example MIT.
